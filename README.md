@@ -87,6 +87,18 @@ ssh -i ~/.ssh/raspberry_pi stromecek@stromecek.local "sudo poweroff"
 Na Raspberry je aplikace v `/opt/stromecek`, nastavení v `/var/lib/stromecek/state.json`
 a služba v `/etc/systemd/system/stromecek.service`.
 
+### Když stránka neodpovídá
+
+1. Zkus `ping stromecek.local`. Když neodpovídá, Raspberry není na WiFi: odpoj ho na 10 sekund od napájení a zapni.
+2. Po připojení si přečti log z doby před restartem:
+
+```bash
+ssh -i ~/.ssh/raspberry_pi stromecek@stromecek.local "sudo journalctl -b -1 -n 200 | grep -iE 'wlan0|brcm|voltage'"
+```
+
+`deploy.sh` vypíná úsporný režim WiFi a zapíná trvalé logy (nejvýš 50 MB). Důvodem je výpadek WiFi z 24. 12. 2026,
+jehož příčina není potvrzená, protože log se tehdy při restartu ztratil.
+
 ## Struktura
 
 | Soubor | Obsah |

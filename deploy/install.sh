@@ -13,6 +13,11 @@ cp -r stromecek /opt/stromecek/
 chown -R root:root /opt/stromecek
 chmod -R u=rwX,go=rX /opt/stromecek
 install -m 644 deploy/stromecek.service /etc/systemd/system/stromecek.service
+install -D -m 644 deploy/wifi-powersave.conf /etc/NetworkManager/conf.d/90-stromecek-wifi-powersave.conf
+install -D -m 644 deploy/journal.conf /etc/systemd/journald.conf.d/90-stromecek.conf
+mkdir -p /var/log/journal
+systemctl restart systemd-journald
+journalctl --flush
 systemctl daemon-reload
 systemctl enable stromecek
 systemctl restart stromecek
