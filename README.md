@@ -3,7 +3,10 @@
 Webové ovládání [3D RGB vánočního stromečku](https://rpishop.cz/led-karty/3186-3d-rgb-vanocni-stromecek-pro-raspberry-pi.html)
 (The Pi Hut, 25 LED) na Raspberry Pi 3 Model B.
 
-Ovládání: **http://stromecek.local** (jen z domácí sítě, bez hesla).
+Ovládání (jen z domácí sítě, bez hesla):
+
+- **http://10.0.0.168**: funguje všude, na iPhonu a iPadu použij tuto adresu
+- http://stromecek.local a http://stromecek.lan: fungují na Macu
 
 Umí 16 světelných režimů, ruční barvení každé LED, jas, rychlost, časovač vypnutí a denní rozvrh.
 Poslední nastavení se po restartu obnoví.
@@ -12,7 +15,7 @@ Poslední nastavení se po restartu obnoví.
 
 | | |
 |---|---|
-| Adresa | `stromecek.local` |
+| Adresa | `stromecek.local` nebo `10.0.0.168` |
 | Uživatel | `stromecek` |
 | Přihlášení | jen SSH klíčem, heslo server nepřijímá |
 | Klíč na Macu | `~/.ssh/raspberry_pi` (veřejná část `~/.ssh/raspberry_pi.pub`) |
@@ -55,7 +58,12 @@ ssh -t -i ~/.ssh/raspberry_pi stromecek@stromecek.local "echo 'stromecek ALL=(AL
 
 Kdo má klíč `raspberry_pi`, má pak na Raspberry plná práva správce.
 
-### 4. Nahrání aplikace z Macu
+### 4. Pevná adresa
+
+Na routeru Turris je adresa `10.0.0.168` rezervovaná pro MAC `b8:27:eb:4c:24:cf` (záznam `stromecek` v `/etc/config/dhcp`).
+S jinou deskou je potřeba MAC v rezervaci změnit.
+
+### 5. Nahrání aplikace z Macu
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
