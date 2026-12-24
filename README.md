@@ -97,14 +97,15 @@ a služba v `/etc/systemd/system/stromecek.service`.
 
 ### Když stránka neodpovídá
 
-Službu `wifi-watch` spouští časovač každou minutu. Když router neodpovídá, obnoví spojení, při třetím neúspěchu znovu
-načte ovladač WiFi a po deseti neúspěších Raspberry restartuje (nejdřív hodinu po startu). Počkej proto asi 3 minuty.
+Službu `wifi-watch` spouští časovač každou minutu. Když router neodpovídá, obnoví spojení, při každém druhém neúspěchu
+vypne a zapne WiFi čip a po deseti neúspěších Raspberry restartuje (nejdřív hodinu po startu). Počkej proto asi 3 minuty.
 
 Když se web nevrátí:
 
-1. Zkontroluj, že všechny díly stromečku drží a nic se nedotýká pinů. S díly manipuluj jen při odpojeném napájení.
-2. Odpoj Raspberry na 10 sekund od napájení a zapni ho.
-3. Přečti si log z doby před restartem:
+1. Odpoj od Raspberry všechna USB zařízení, odebírají proud ze stejného zdroje jako stromeček.
+2. Zkontroluj, že všechny díly stromečku drží a nic se nedotýká pinů. S díly manipuluj jen při odpojeném napájení.
+3. Odpoj Raspberry na 10 sekund od napájení a zapni ho.
+4. Přečti si log z doby před restartem:
 
 ```bash
 ssh -i ~/.ssh/raspberry_pi stromecek@10.0.0.168 "sudo journalctl -b -1 -n 200"
