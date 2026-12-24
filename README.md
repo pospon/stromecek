@@ -97,15 +97,20 @@ a služba v `/etc/systemd/system/stromecek.service`.
 
 ### Když stránka neodpovídá
 
-1. Zkus `ping stromecek.local`. Když neodpovídá, Raspberry není na WiFi: odpoj ho na 10 sekund od napájení a zapni.
-2. Po připojení si přečti log z doby před restartem:
+Službu `wifi-watch` spouští časovač každou minutu. Když router neodpovídá, obnoví spojení, při třetím neúspěchu znovu
+načte ovladač WiFi a po deseti neúspěších Raspberry restartuje (nejdřív hodinu po startu). Počkej proto asi 3 minuty.
+
+Když se web nevrátí:
+
+1. Zkontroluj, že všechny díly stromečku drží a nic se nedotýká pinů. S díly manipuluj jen při odpojeném napájení.
+2. Odpoj Raspberry na 10 sekund od napájení a zapni ho.
+3. Přečti si log z doby před restartem:
 
 ```bash
-ssh -i ~/.ssh/raspberry_pi stromecek@stromecek.local "sudo journalctl -b -1 -n 200 | grep -iE 'wlan0|brcm|voltage'"
+ssh -i ~/.ssh/raspberry_pi stromecek@10.0.0.168 "sudo journalctl -b -1 -n 200"
 ```
 
-`deploy.sh` vypíná úsporný režim WiFi a zapíná trvalé logy (nejvýš 50 MB). Důvodem je výpadek WiFi z 24. 12. 2026,
-jehož příčina není potvrzená, protože log se tehdy při restartu ztratil.
+Záznamy `wifi-watch` přibývají každou minutu. Když končí náhle, zastavilo se celé Raspberry (napájení, zkrat, karta), ne jen WiFi.
 
 ## Struktura
 
@@ -116,7 +121,7 @@ jehož příčina není potvrzená, protože log se tehdy při restartu ztratil.
 | `stromecek/controller.py` | smyčka 25 snímků za sekundu, časovač, rozvrh |
 | `stromecek/state.py` | kontrola a ukládání nastavení |
 | `stromecek/web.py`, `stromecek/static/index.html` | API a stránka |
-| `deploy/` | nasazení a systemd služba |
+| `deploy/` | nasazení, systemd služba a hlídání WiFi |
 
 100 % jasu na webu odpovídá zhruba polovině možností LED (`MAX_LEVEL` v `driver.py`),
 aby stromeček neoslňoval a nepřetěžoval zdroj.

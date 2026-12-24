@@ -1,0 +1,9 @@
+[Unit]
+Description=Bring WiFi back when the router stops answering
+
+[Service]
+Type=oneshot
+ExecStart=/opt/stromecek/wifi-watch.sh
+RuntimeDirectory=wifi-watch
+RuntimeDirectoryPreserve=yes
+TimeoutStartSec=120
